@@ -9,3 +9,88 @@ Deployment of a  microservices architecture on GKE Autopilot mode in Kubernetes
 GKE Autopilot → Google manages everything for you. You only care about your pods and apps. You pay for what your pods use. Less control, but very easy.
 
 GKE Standard (Normal) → You manage the cluster nodes (VMs). More control and flexibility, but also more work. You pay for the whole node, even if it’s underused.
+
+
+
+Enable Required Services
+gcloud services enable container.googleapis.com
+gcloud services enable compute.googleapis.com
+gcloud services enable containerregistry.googleapis.com
+
+
+Enabled GKE, Compute Engine, and Container Registry APIs.
+
+2️⃣ Create a GKE Autopilot Cluster
+gcloud container clusters create-auto my-autopilot-cluster \
+  --region us-central1
+
+
+Autopilot mode manages nodes automatically.
+
+Cluster created and running.
+
+3️⃣ Connect kubectl to Cluster
+gcloud container clusters get-credentials my-autopilot-cluster \
+  --region us-central1
+kubectl get nodes
+
+
+Configured kubectl to talk to your cluster.
+
+Verified nodes are ready.
+
+4️⃣ Deploy Microservices (Voting App)
+
+Navigate to the Kubernetes YAML manifests:
+
+cd ~/example-voting-app/k8s-specifications
+
+
+Apply deployments and services:
+
+kubectl apply -f db-deployment.yaml
+kubectl apply -f db-service.yaml
+kubectl apply -f redis-deployment.yaml
+kubectl apply -f redis-service.yaml
+kubectl apply -f vote-deployment.yaml
+kubectl apply -f vote-service.yaml
+kubectl apply -f result-deployment.yaml
+kubectl apply -f result-service.yaml
+kubectl apply -f worker-deployment.yaml
+
+
+All pods deployed: db, redis, vote, result, worker.
+
+5️⃣ Install/Check NGINX Ingress Controller
+kubectl get pods -n ingress-nginx
+
+
+Ensure ingress-nginx-controller is running.
+
+(If not installed, apply the NGINX manifest.)
+
+6️⃣ Deploy Ingress Resources
+kubectl apply -f vote-ingress.yaml
+kubectl apply -f result-ingress.yaml
+kubectl get ingress
+
+
+Created path-based ingress routing for:
+
+/ → vote service
+
+/result → result service
+
+Both ingresses share the same external IP via NGINX controller.
+
+7️⃣ Access Applications
+
+Wait for external IP to appear:
+
+kubectl get ingress --watch
+
+
+Once IP appears (example: 34.68.195.79), access in browser:
+
+http://34.68.195.79/        # Voting app
+http://34.68.195.79/result  # Result app
