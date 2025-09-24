@@ -11,43 +11,58 @@ GKE Autopilot → Google manages everything for you. You only care about your po
 GKE Standard (Normal) → You manage the cluster nodes (VMs). More control and flexibility, but also more work. You pay for the whole node, even if it’s underused.
 
 
+## **Enable Required Services**
 
-Enable Required Services
+```bash
 gcloud services enable container.googleapis.com
 gcloud services enable compute.googleapis.com
 gcloud services enable containerregistry.googleapis.com
 
+```
 
-Enabled GKE, Compute Engine, and Container Registry APIs.
+- Enabled GKE, Compute Engine, and Container Registry APIs.
 
-2️⃣ Create a GKE Autopilot Cluster
+---
+
+## ** Create a GKE Autopilot Cluster**
+
+```bash
 gcloud container clusters create-auto my-autopilot-cluster \
   --region us-central1
 
+```
 
-Autopilot mode manages nodes automatically.
+- Autopilot mode manages nodes automatically.
+- Cluster created and running.
 
-Cluster created and running.
+---
 
-3️⃣ Connect kubectl to Cluster
+## **Connect kubectl to Cluster**
+
+```bash
 gcloud container clusters get-credentials my-autopilot-cluster \
   --region us-central1
 kubectl get nodes
 
+```
 
-Configured kubectl to talk to your cluster.
+- Configured `kubectl` to talk to your cluster.
+- Verified nodes are ready.
 
-Verified nodes are ready.
+---
 
-4️⃣ Deploy Microservices (Voting App)
+## ** Deploy Microservices (Voting App)**
 
 Navigate to the Kubernetes YAML manifests:
 
+```bash
 cd ~/example-voting-app/k8s-specifications
 
+```
 
 Apply deployments and services:
 
+```bash
 kubectl apply -f db-deployment.yaml
 kubectl apply -f db-service.yaml
 kubectl apply -f redis-deployment.yaml
@@ -58,45 +73,56 @@ kubectl apply -f result-deployment.yaml
 kubectl apply -f result-service.yaml
 kubectl apply -f worker-deployment.yaml
 
+```
 
-All pods deployed: db, redis, vote, result, worker.
+- All pods deployed: `db`, `redis`, `vote`, `result`, `worker`.
 
-5️⃣ Install/Check NGINX Ingress Controller
+---
+
+## ** Install/Check NGINX Ingress Controller**
+
+```bash
 kubectl get pods -n ingress-nginx
 
+```
 
-Ensure ingress-nginx-controller is running.
+- Ensure `ingress-nginx-controller` is running.
+- (If not installed, apply the NGINX manifest.)
 
-(If not installed, apply the NGINX manifest.)
+---
 
-6️⃣ Deploy Ingress Resources
+## ** Deploy Ingress Resources**
+
+```bash
 kubectl apply -f vote-ingress.yaml
 kubectl apply -f result-ingress.yaml
 kubectl get ingress
 
+```
 
-Created path-based ingress routing for:
+- Created path-based ingress routing for:
+    - `/` → vote service
+    - `/result` → result service
+- Both ingresses share **the same external IP** via NGINX controller.
 
-/ → vote service
+---
 
-/result → result service
+## **Access Applications**
 
-Both ingresses share the same external IP via NGINX controller.
+1. Wait for external IP to appear:
 
-7️⃣ Access Applications
-
-Wait for external IP to appear:
-
+```bash
 kubectl get ingress --watch
 
+```
 
-Once IP appears (example: 34.68.195.79), access in browser:
+1. Once IP appears (example: `34.68.195.79`), access in browser:
 
+```
 http://34.68.195.79/        # Voting app
 http://34.68.195.79/result  # Result app
 
-
-
+```
 
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bd5e8235-5c69-4423-937d-51807b8d694e" />
@@ -112,4 +138,7 @@ http://34.68.195.79/result  # Result app
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/306c2cd6-6602-4dea-91f3-a8d6b6ec7496" />
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/16ba5841-f221-4e45-a894-6ecb9cb61e39" />
+
+![WhatsApp Image 2025-09-25 at 00 37 22_a05b3458](https://github.com/user-attachments/assets/2939c702-1460-4e0a-9035-b50127c3b0d9)
+
 
