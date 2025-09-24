@@ -94,3 +94,22 @@ Once IP appears (example: 34.68.195.79), access in browser:
 
 http://34.68.195.79/        # Voting app
 http://34.68.195.79/result  # Result app
+
+
+
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bd5e8235-5c69-4423-937d-51807b8d694e" />
+
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/deaa77df-332d-43af-8df9-7b958e26b980" />
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/824e0e52-a824-45ad-beb8-086f26c152b7" />
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/306c2cd6-6602-4dea-91f3-a8d6b6ec7496" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/16ba5841-f221-4e45-a894-6ecb9cb61e39" />
+
